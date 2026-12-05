@@ -28,6 +28,15 @@ export default function Editor() {
     }, 60);
     return () => clearTimeout(t);
   }, [frame, S.ready]);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const ta = document.querySelector<HTMLTextAreaElement>(`textarea[data-field="${id}"]`);
+      if (ta) { ta.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus({ preventScroll: true }); ta.select(); }
+    };
+    window.addEventListener("wrapped:focus-field", on);
+    return () => window.removeEventListener("wrapped:focus-field", on);
+  }, []);
   const hl = (id: string, on: boolean) => document.querySelector(`#frame .ed[data-key="${id}"]`)?.classList.toggle("hl", on);
   const fieldName = (id: string) => { const k = id.split(".").slice(1).join("."); return ({ title: "Title", story: "Story", footer: "Footer link" } as Record<string, string>)[k] ?? k; };
   const prevFrame = useRef(frame);
@@ -168,7 +177,7 @@ export default function Editor() {
       <aside className="insp">
         <div>
           <h3>{meta.label}</h3>
-          <p className="hint" style={{ marginTop: 6 }}>Click any text to edit. <kbd>Ctrl/⌘ B</kbd> bold · <kbd>Enter</kbd> new line · <kbd>←</kbd><kbd>→</kbd> switch frames.</p>
+          <p className="hint" style={{ marginTop: 6 }}>Click any text to edit it in the Text fields panel. <kbd>←</kbd><kbd>→</kbd> switch frames.</p>
         </div>
         <div className="card sect">
           <span className="label">Text fields</span>
@@ -179,6 +188,7 @@ export default function Editor() {
                 <label className="fld" key={f.id}>
                   <span>{fieldName(f.id)}{S.texts[f.id] !== undefined && <button className="mini" onClick={(e) => { e.preventDefault(); S.setText(f.id, null); }}>reset</button>}</span>
                   <textarea
+                    data-field={f.id}
                     rows={Math.min(4, Math.max(1, htmlToMd(val).split("\n").length))}
                     value={htmlToMd(val)}
                     placeholder={htmlToMd(f.def)}
@@ -191,10 +201,6 @@ export default function Editor() {
             })}
           </div>
           <p className="hint small">Use **double asterisks** for bold. Enter adds a line break.</p>
-        </div>
-        <div className="card sect">
-          <span className="label">Text</span>
-          <button className="btn sm" onMouseDown={(e) => { e.preventDefault(); document.execCommand("bold"); }}>Toggle bold on selection</button>
         </div>
         <div className="card sect">
           <span className="label">Photo</span>

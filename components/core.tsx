@@ -30,28 +30,11 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
       ref={ref}
       className={`ed ${className}`}
       style={style}
-      contentEditable={live}
-      suppressContentEditableWarning
-      spellCheck={false}
       data-key={id}
       data-default={html}
-      onClick={(e) => e.stopPropagation()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          document.execCommand("insertLineBreak");
-        }
-      }}
-      onPaste={(e) => {
-        e.preventDefault();
-        const t = e.clipboardData.getData("text/plain").replace(/\r?\n/g, " ");
-        document.execCommand("insertText", false, t);
-      }}
-      onBlur={(e) => {
-        const h = sanitize(e.currentTarget.innerHTML);
-        if (h === html) setText(id, null);
-        else setText(id, h);
-        if (e.currentTarget.innerHTML !== h) e.currentTarget.innerHTML = h;
+      onClick={(e) => {
+        e.stopPropagation();
+        if (live) window.dispatchEvent(new CustomEvent("wrapped:focus-field", { detail: id }));
       }}
     />
   );

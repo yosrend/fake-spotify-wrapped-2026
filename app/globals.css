@@ -86,7 +86,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .f-body { font-family: "Inter", sans-serif; font-weight: 400; font-style: normal; }
 .f-body b { font-weight: 600; }
 .f-head b, .f-wide b, .f-cond b, .f-mid b { font-weight: inherit; }
-.ed { outline: none; white-space: pre-wrap; word-break: normal; cursor: text; min-width: 1em; transition: outline-color .15s; }
+.ed { outline: none; white-space: pre-wrap; word-break: normal; cursor: pointer; min-width: 1em; transition: outline-color .15s; }
 .ed:empty::before { content: "\200b"; }
 .ed:hover { outline: 4px dashed rgba(255,255,255,.55); outline-offset: 4px; border-radius: 4px; }
 .ed:focus { outline: 4px solid #1ed760; outline-offset: 4px; border-radius: 4px; }

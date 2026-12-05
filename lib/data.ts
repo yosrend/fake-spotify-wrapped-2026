@@ -1,0 +1,42 @@
+export const GRADIENTS = [
+  "linear-gradient(135deg,#7b61ff,#c471ed)",
+  "linear-gradient(135deg,#ff6a88,#ff99ac)",
+  "linear-gradient(135deg,#f9d423,#ff4e50)",
+  "linear-gradient(135deg,#11998e,#38ef7d)",
+  "linear-gradient(135deg,#2193b0,#6dd5ed)",
+  "linear-gradient(135deg,#fc4a1a,#f7b733)",
+  "linear-gradient(135deg,#141e30,#4b6cb7)",
+  "linear-gradient(135deg,#8e2de2,#4a00e0)",
+  "linear-gradient(135deg,#f093fb,#f5576c)",
+  "linear-gradient(135deg,#43e97b,#38f9d7)",
+  "linear-gradient(135deg,#232526,#8a8a8a)",
+  "linear-gradient(135deg,#ee9ca7,#ffdde1)",
+];
+
+export type FrameMeta = { id: string; label: string; bg: string; color: string };
+
+export const FRAMES: FrameMeta[] = [
+  { id: "albums", label: "Top Albums", bg: "top-albums", color: "#aaa7ff" },
+  { id: "trio", label: "Top Artist, Song & Album", bg: "top-artist-song-album", color: "#aaa7ff" },
+  { id: "y2017", label: "My 2017", bg: "y2017", color: "#ff988f" },
+  { id: "y2024", label: "My 2024", bg: "y2024", color: "#ceee75" },
+  { id: "artists", label: "My Top Artists", bg: "top-artists", color: "#aaa7ff" },
+  { id: "y2018", label: "My 2018", bg: "y2018", color: "#ceee75" },
+  { id: "connected", label: "How We're Connected", bg: "connected", color: "#ceee75" },
+  { id: "y2023", label: "My 2023", bg: "y2023", color: "#ff988f" },
+  { id: "first", label: "First Song of 2026", bg: "first-song", color: "#ff988f" },
+  { id: "y2020", label: "My 2020", bg: "y2020", color: "#fa9b91" },
+  { id: "ageStatus", label: "Listening Age & Status", bg: "listening-age-status", color: "#d2f074" },
+  { id: "playlists", label: "My Top Playlists", bg: "top-playlists", color: "#d2f074" },
+  { id: "y2025", label: "My 2025", bg: "y2025", color: "#a8a6f7" },
+  { id: "y2019", label: "My 2019", bg: "y2019", color: "#a8a6f7" },
+  { id: "y2022", label: "My 2022", bg: "y2022", color: "#a8a6f7" },
+  { id: "genres", label: "My Top Genres", bg: "top-genres", color: "#d2f074" },
+  { id: "y2016", label: "My 2016", bg: "y2016", color: "#a3a2f6" },
+  { id: "twin", label: "My Audio Twin", bg: "audio-twin", color: "#ceed74" },
+  { id: "y2021", label: "My 2021", bg: "y2021", color: "#ceed74" },
+  { id: "age", label: "My Listening Age", bg: "listening-age", color: "#a3a2f6" },
+  { id: "status", label: "My Sound Status", bg: "sound-status", color: "#a3a2f6" },
+  { id: "summary", label: "Wrapped Summary", bg: "summary", color: "#f6958d" },
+  { id: "second", label: "My #2 Artist", bg: "second-artist", color: "#a3a2f6" },
+];

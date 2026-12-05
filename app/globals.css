@@ -1,10 +1,10 @@
 /* Spotify Mix Wide / Narrow Bold are derived from the supplied Medium+Black (interpolated to ~700, then scaled horizontally). */
 @font-face { font-family: "Spotify Mix Wide"; src: url(/fonts/SpotifyMixWide-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 @font-face { font-family: "Spotify Mix Narrow"; src: url(/fonts/SpotifyMixNarrow-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
-/* Spotify Mix: Light, Medium and Black. Original supplied webfonts (.woff), used unmodified (Medium/Black are the italic cuts). */
-@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Light.woff) format("woff"); font-weight: 300; font-style: normal; font-display: block; }
-@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-MediumItalic.woff) format("woff"); font-weight: 500; font-style: normal; font-display: block; }
-@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-BlackItalic.woff) format("woff"); font-weight: 900; font-style: normal; font-display: block; }
+/* Spotify Mix: Light, Medium and Black. Medium/Black were supplied as italic cuts; the design is upright, so these are un-slanted. */
+@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Light.woff2) format("woff2"); font-weight: 300; font-style: normal; font-display: block; }
+@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: block; }
 
 :root {
   --background: #09090b; --foreground: #fafafa; --card: #0f0f12; --muted: #18181b; --muted-fg: #a1a1aa;

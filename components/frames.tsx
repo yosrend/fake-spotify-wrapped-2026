@@ -287,9 +287,9 @@ function Second() {
       {T("l2", "GLOBAL FAN #", 586.1, 1396.1, 354, 38, 24, "wide", 2.3, "#ecf8f7")}
       {T("global", "30,520", 559.3, 1457.1, 306, 78, 56, "head", 2.3, "#ecf8f7")}
       <Txt k="tied" html="TIED" x={413.4} y={1503.8} w={88} fs={15} lh={26} f="mid" c="#171717" style={{ transform: "rotate(2.3deg)", zIndex: 4 }} />
-      {T("tab", "2026WRAPPED", 915.7, 655.4, 414, 72, 52.38, "head", 92.3, "#171717")}
-      {T("rank", "2ND TOP ARTIST", 934, 1115.2, 300, 32, 21, "head", 92.3, "#171717")}
-      {T("num", "586", 918.2, 1494.2, 90, 36, 26, "head", 92.3, "#171717")}
+      {T("tab", "2026WRAPPED", 915.7, 655.4, 414, 72, 52.38, "head", 92.3, "#171717", { whiteSpace: "nowrap", textAlign: "center" })}
+      {T("rank", "2ND TOP ARTIST", 934, 1115.2, 300, 32, 21, "head", 92.3, "#171717", { whiteSpace: "nowrap", textAlign: "center" })}
+      {T("num", "586", 918.2, 1494.2, 90, 36, 26, "head", 92.3, "#171717", { whiteSpace: "nowrap", textAlign: "center" })}
     </F>
   );
 }

@@ -1,3 +1,6 @@
+/* Spotify Mix Wide / Narrow Bold are derived from the supplied Medium+Black (interpolated to ~700, then scaled horizontally). */
+@font-face { font-family: "Spotify Mix Wide"; src: url(/fonts/SpotifyMixWide-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Spotify Mix Narrow"; src: url(/fonts/SpotifyMixNarrow-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 /* Spotify Mix: Light, Medium and Black. Medium/Black were supplied as italic cuts and are un-slanted (upright) to match the design. */
 @font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Light.woff2) format("woff2"); font-weight: 300; font-style: normal; font-display: block; }
 @font-face { font-family: "Spotify Mix"; src: url(/fonts/SpotifyMix-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
@@ -73,8 +76,9 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: rot .7s linear infinite; } @keyframes rot { to { transform: rotate(360deg); } }
 
 /* ---------- frame content ---------- */
-.f-head, .f-wide, .f-cond, .f-cond-v { font-family: "Spotify Mix", sans-serif; font-weight: 900; font-style: normal; }
-.f-wide { letter-spacing: .02em; }
+.f-head { font-family: "Spotify Mix", sans-serif; font-weight: 900; font-style: normal; }
+.f-wide { font-family: "Spotify Mix Wide", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
+.f-cond, .f-cond-v { font-family: "Spotify Mix Narrow", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
 .f-mid { font-family: "Spotify Mix", sans-serif; font-weight: 500; font-style: normal; }
 .f-body { font-family: "Spotify Mix", sans-serif; font-weight: 300; font-style: normal; }
 .f-body b { font-weight: 500; }

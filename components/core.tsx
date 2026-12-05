@@ -55,7 +55,7 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
 
 type TxtProps = {
   k: string; html: string; y: number; x?: number; w?: number; fs: number; lh?: number;
-  f?: "head" | "wide" | "body" | "cond"; fw?: number; ta?: "left" | "center" | "right";
+  f?: "head" | "wide" | "body" | "cond" | "mid"; fw?: number; ta?: "left" | "center" | "right";
   ls?: number; c?: string; style?: Css;
 };
 export function Txt({ k, html, x = 0, y, w, fs, lh, f = "body", fw, ta, ls, c, style }: TxtProps) {
@@ -122,7 +122,7 @@ export function Footer() {
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/assets/icons/mark-${color.slice(1)}.svg`} alt="" style={{ position: "absolute", left: 68, top: 1784, width: 104, height: 104 }} />
-      <Txt k="footer" html="SPOTIFY.COM/WRAPPED" x={336} y={1806} w={680} fs={46.5} lh={60} fw={600} ta="right" />
+      <Txt k="footer" html="SPOTIFY.COM/WRAPPED" x={336} y={1806} w={680} fs={46.5} lh={60} f="mid" ta="right" />
     </>
   );
 }

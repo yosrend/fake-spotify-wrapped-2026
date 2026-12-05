@@ -26,15 +26,15 @@ type Year = {
 };
 const YEARS: Year[] = [
   { id: "y2017", year: 2017, shape: "square", img: [177, 591.56, 461.4], extra: [660, 699.38, 243.75], t: { y: 378.75, fs: 85.1, lh: 96.9 }, s: { y: 1170, fs: 45, lh: 64.9, w: 975, html: "<b>÷ (Deluxe)</b> by <b>Ed Sheeran</b> was my favorite,<br>with <b>1,734</b> minutes streamed. I’ve played<br>them <b>1,785</b> times since." } },
-  { id: "y2024", year: 2024, shape: "square", img: [281.63, 564, 516.75], t: { y: 378.75, fs: 84.75, lh: 96.9 }, s: { y: 1170, fs: 45, lh: 64.9, w: 975, html: "If my 2024 had a soundtrack, it would be<br><b>POST HUMAN: NeX GEn</b> by <b>Bring Me The</b><br><b>Horizon</b>. I played it <b>434</b> times." } },
-  { id: "y2018", year: 2018, shape: "circle", img: [282, 595.5, 516], t: { y: 412.5, fs: 85, lh: 96.9 }, s: { y: 1203.75, fs: 45.375, lh: 64.9, w: 975, html: "<b>Polyphia</b> and I really clicked. I’ve heard<br>them <b>560</b> times since." } },
-  { id: "y2023", year: 2023, shape: "circle", img: [282, 565.13, 516], t: { y: 378.75, fs: 85.875, lh: 96.9 }, s: { y: 1170, fs: 45.19, lh: 64.9, w: 975, html: "<b>blink-182</b> took over my listening, with<br><b>1,659</b> minutes streamed. I’ve hit play on<br>them <b>1,027</b> times since." } },
-  { id: "y2020", year: 2020, shape: "square", img: [284, 532, 512], t: { y: 346, fs: 80, lh: 105.6, ls: 4.83 }, s: { y: 1136, fs: 46, lh: 66, w: 960, html: "I had <b>Menari Dengan Bayangan</b> by <b>Hindia</b><br>on repeat, listening for <b>1,266</b> minutes.<br><b>Rumah Ke Rumah</b> is still in my rotation<br>today." } },
-  { id: "y2025", year: 2025, shape: "circle", img: [284, 598, 512], t: { y: 412, fs: 80, lh: 105.6, ls: 4.67 }, s: { y: 1200, fs: 46, lh: 66, w: 892, html: "<b>Bethel Music</b> and I really clicked. I’ve<br>heard them <b>600</b> times since." } },
+  { id: "y2024", year: 2024, shape: "square", img: [281.63, 564, 516.75], t: { y: 378.75, fs: 84.75, lh: 96.9 }, s: { y: 1170, fs: 45, lh: 64.9, w: 975, html: "If my 2024 had a soundtrack, it would be<br><b>Short n’ Sweet</b> by <b>Sabrina</b><br><b>Carpenter</b>. I played it <b>434</b> times." } },
+  { id: "y2018", year: 2018, shape: "circle", img: [282, 595.5, 516], t: { y: 412.5, fs: 85, lh: 96.9 }, s: { y: 1203.75, fs: 45.375, lh: 64.9, w: 975, html: "<b>Ariana Grande</b> and I really clicked. I’ve heard<br>them <b>560</b> times since." } },
+  { id: "y2023", year: 2023, shape: "circle", img: [282, 565.13, 516], t: { y: 378.75, fs: 85.875, lh: 96.9 }, s: { y: 1170, fs: 45.19, lh: 64.9, w: 975, html: "<b>Olivia Rodrigo</b> took over my listening, with<br><b>1,659</b> minutes streamed. I’ve hit play on<br>them <b>1,027</b> times since." } },
+  { id: "y2020", year: 2020, shape: "square", img: [284, 532, 512], t: { y: 346, fs: 80, lh: 105.6, ls: 4.83 }, s: { y: 1136, fs: 46, lh: 66, w: 960, html: "I had <b>Blinding Lights</b> by <b>The Weeknd</b><br>on repeat, listening for <b>1,266</b> minutes.<br><b>Watermelon Sugar</b> is still in my rotation<br>today." } },
+  { id: "y2025", year: 2025, shape: "circle", img: [284, 598, 512], t: { y: 412, fs: 80, lh: 105.6, ls: 4.67 }, s: { y: 1200, fs: 46, lh: 66, w: 892, html: "<b>Coldplay</b> and I really clicked. I’ve<br>heard them <b>600</b> times since." } },
   { id: "y2019", year: 2019, shape: "circle", img: [284, 598, 512], t: { y: 412, fs: 80, lh: 105.6, ls: 5.5 }, s: { y: 1200, fs: 46, lh: 66, w: 948, html: "My biggest <b>Queen</b> year to date. I spent<br><b>1,869</b> minutes listening to them." } },
-  { id: "y2022", year: 2022, shape: "square", img: [284, 566, 512], t: { y: 380, fs: 80, lh: 105.6, ls: 4.67 }, s: { y: 1168, fs: 46, lh: 66, w: 940, html: "This year I listened to <b>Drown</b> by <b>Bring Me</b><br><b>The Horizon</b> for <b>216</b> whole minutes. I’ve<br>played it <b>148</b> times since." } },
+  { id: "y2022", year: 2022, shape: "square", img: [284, 566, 512], t: { y: 380, fs: 80, lh: 105.6, ls: 4.67 }, s: { y: 1168, fs: 46, lh: 66, w: 940, html: "This year I listened to <b>As It Was</b> by <b>Harry</b><br><b>Styles</b> for <b>216</b> whole minutes. I’ve<br>played it <b>148</b> times since." } },
   { id: "y2016", year: 2016, shape: "square", img: [282, 564, 514], t: { y: 374, fs: 84.59, lh: 96 }, s: { y: 1162, fs: 45, lh: 66, w: 968, html: "I’ve never listened to Let Me Love You by<br>DJ Snake, Justin Bieber more, streaming<br>it for 20 minutes." } },
-  { id: "y2021", year: 2021, shape: "circle", img: [282, 564, 514], t: { y: 374, fs: 83.9, lh: 96 }, s: { y: 1162, fs: 45, lh: 66, w: 968, html: "2021 was when I began listening to<br>Symphony Worship. I played them 212<br>times." } },
+  { id: "y2021", year: 2021, shape: "circle", img: [282, 564, 514], t: { y: 374, fs: 83.9, lh: 96 }, s: { y: 1162, fs: 45, lh: 66, w: 968, html: "2021 was when I began listening to<br>Dua Lipa. I played them 212<br>times." } },
 ];
 const yearFrame = (y: Year, gi: number) => function YearFrame() {
   return (
@@ -49,7 +49,7 @@ const yearFrame = (y: Year, gi: number) => function YearFrame() {
 
 /* ---------------- Top Albums ---------------- */
 function Albums() {
-  const rows = [["1", "Origin", "510"], ["2", "Melankolia Radikal", "Dongker"], ["3", "Memorandum", "Perunggu"], ["4", "Dalam Dinamika", "Perunggu"], ["5", "Doves, ’25 on Blank Canvas", "Hindia"]];
+  const rows = [["1", "Midnights", "Taylor Swift"], ["2", "Un Verano Sin Ti", "Bad Bunny"], ["3", "After Hours", "The Weeknd"], ["4", "Certified Lover Boy", "Drake"], ["5", "Hit Me Hard and Soft", "Billie Eilish"]];
   return (
     <F id="albums">
       <Slot k="c1" x={114} y={279.3} w={388} rot={-0.1} g={0} />
@@ -79,9 +79,9 @@ function Trio() {
       <Txt k="l1" html="Top Artist" x={78.75} y={1072.5} fs={35.25} lh={42} />
       <Txt k="l2" html="Top Song" x={562.5} y={1072.5} fs={35.25} lh={42} />
       <Txt k="l3" html="Top Album" x={78.75} y={1443.75} fs={35.25} lh={42} />
-      <Txt k="v1" html="Bethel Music" x={78.75} y={1136.25} w={468} fs={62.6} lh={78.75} f="head" />
-      <Txt k="v2" html="kota ini tak<br>sama tanpamu" x={562.5} y={1136.25} w={502} fs={61.9} lh={78.75} f="head" />
-      <Txt k="v3" html="Origin" x={78.75} y={1507.5} w={468} fs={62.6} lh={78.75} f="wide" />
+      <Txt k="v1" html="Taylor Swift" x={78.75} y={1136.25} w={468} fs={62.6} lh={78.75} f="head" />
+      <Txt k="v2" html="Cruel<br>Summer" x={562.5} y={1136.25} w={502} fs={61.9} lh={78.75} f="head" />
+      <Txt k="v3" html="Midnights" x={78.75} y={1507.5} w={468} fs={62.6} lh={78.75} f="wide" />
       <Txt k="s1" html="Top <b>0.6%</b> fan" x={78.75} y={1233.75} w={468} fs={35.25} lh={42} />
       <Txt k="s2" html="<b>32 plays</b>" x={562.5} y={1312.5} w={468} fs={35.25} lh={42} />
       <Txt k="s3" html="<b>590 minutes</b>" x={78.75} y={1601.25} w={468} fs={35.25} lh={42} />
@@ -100,16 +100,16 @@ function Artists() {
   const B = boxAt(139.88, 236.83, 376.1, 525, -4.2), S = boxAt(517.28, 284.25, 355.1, 476.25, 4);
   const D = boxAt(650.31, 795, 309.4, 435, 3.6), P = { x: 386.25 + 156 - CARD_W / 2, y: 802.5 + 218.05 - CARD_H / 2, sx: 312 / CARD_W, sy: 436.1 / CARD_H };
   const H = boxAt(65.25, 796.03, 313.9, 436.1, -3.1);
-  const list = ["Bethel Music", "510", "Hindia", "Perunggu", "Denny Caknan"];
+  const list = ["Taylor Swift", "Drake", "The Weeknd", "Bad Bunny", "Billie Eilish"];
   const tops = [1321.5, 1399.31, 1477.13, 1554.94, 1632.75];
   return (
     <F id="artists">
       <Txt k="title" html="My Top Artists" y={127.5} fs={49.3} lh={60} f="head" ta="center" />
-      <Card id="bethel" {...B} rot={-4.2} name="Bethel Music" fan="0.6%" global="146,951" rank="1ST TOP ARTIST" plays="601" g={0} />
-      <Card id="s510" {...S} rot={4} dark name="510" fan="2%" global="30,520" rank="2ND TOP ARTIST" plays="586" g={1} />
-      <Card id="denny" {...D} rot={3.6} name="Denny Caknan" fan="—" global="183,018" rank="5TH TOP ARTIST" plays="556" g={2} />
-      <Card id="perunggu" {...P} name="Perunggu" fan="1%" global="321,768" rank="4TH TOP ARTIST" plays="615" g={3} />
-      <Card id="hindia" {...H} rot={-3.1} dark name="Hindia" fan="1%" global="677,082" rank="3RD TOP ARTIST" plays="622" g={4} />
+      <Card id="bethel" {...B} rot={-4.2} name="Taylor Swift" fan="0.6%" global="146,951" rank="1ST TOP ARTIST" plays="601" g={0} />
+      <Card id="s510" {...S} rot={4} dark name="Drake" fan="2%" global="30,520" rank="2ND TOP ARTIST" plays="586" g={1} />
+      <Card id="denny" {...D} rot={3.6} name="Billie Eilish" fan="3%" global="183,018" rank="5TH TOP ARTIST" plays="556" g={2} />
+      <Card id="perunggu" {...P} name="Bad Bunny" fan="1%" global="321,768" rank="4TH TOP ARTIST" plays="615" g={3} />
+      <Card id="hindia" {...H} rot={-3.1} dark name="The Weeknd" fan="1%" global="677,082" rank="3RD TOP ARTIST" plays="622" g={4} />
       {list.map((n, i) => (
         <Row key={i} y={tops[i]} gap={22}>
           <Inl k={`r${i}`} html={String(i + 1)} fs={36} />
@@ -129,8 +129,8 @@ function Connected() {
       <Slot k="b" x={566.44} y={442.69} w={296.25} shape="circle" g={7} />
       <Slot k="c" x={215.25} y={791.63} w={296.25} shape="square" g={0} />
       <Slot k="d" x={566.44} y={791.63} w={296.25} shape="none" src="/assets/art/connected-listeners.png" g={4} />
-      <Txt k="p1" html="We both jump from <b>510</b> to <b>Bethel Music</b> without missing<br>a beat." x={37.5} y={1203.75} w={1005} fs={34.9} lh={49.3} ta="center" />
-      <Txt k="p2" html="<b>23</b> of our top artists are the same. We each played<br><b>Gemilang</b> by <b>Perunggu</b> <b>25</b> times." x={37.5} y={1335} w={1005} fs={34.9} lh={49.3} ta="center" />
+      <Txt k="p1" html="We both jump from <b>Drake</b> to <b>Taylor Swift</b> without missing<br>a beat." x={37.5} y={1203.75} w={1005} fs={34.9} lh={49.3} ta="center" />
+      <Txt k="p2" html="<b>23</b> of our top artists are the same. We each played<br><b>Anti-Hero</b> by <b>Taylor Swift</b> <b>25</b> times." x={37.5} y={1335} w={1005} fs={34.9} lh={49.3} ta="center" />
     </F>
   );
 }
@@ -141,7 +141,7 @@ function First() {
     <F id="first">
       <Slot k="cover" x={200.25} y={350.44} w={679.5} g={10} />
       <Txt k="eyebrow" html="My First Song of 2026" y={1091.25} fs={48.19} lh={60.7} f="head" ta="center" />
-      <Txt k="song" html="Konsekuens by<br>.Feast" x={60} y={1166.25} w={960} fs={75.75} lh={94.5} f="wide" ta="center" />
+      <Txt k="song" html="Flowers by<br>Miley Cyrus" x={60} y={1166.25} w={960} fs={75.75} lh={94.5} f="wide" ta="center" />
       <Txt k="when" html="On January 1 at 12:02 PM" y={1425} fs={48.19} lh={60} f="wide" ta="center" />
     </F>
   );
@@ -164,7 +164,7 @@ function AgeStatus() {
 
 /* ---------------- Playlists ---------------- */
 function Playlists() {
-  const rows: [string, string, number][] = [["2", "Release Radar", 1310], ["3", "On Repeat", 1376], ["4", "Discover Weekly", 1440], ["5", "Worship Sunday Morning Mix", 1506]];
+  const rows: [string, string, number][] = [["2", "Release Radar", 1310], ["3", "On Repeat", 1376], ["4", "Discover Weekly", 1440], ["5", "Throwback Thursday Mix", 1506]];
   return (
     <F id="playlists">
       <Slot k="s1" x={774} y={320} w={160} g={1} />
@@ -190,7 +190,7 @@ function Playlists() {
 
 /* ---------------- Genres ---------------- */
 function Genres() {
-  const g = ["Indonesian Indie", "Worship", "Pop Rock", "Lagu Jawa", "Progressive Metalcore"];
+  const g = ["Pop", "Hip Hop", "Indie Pop", "R&amp;B", "Alternative Rock"];
   const lines = [532, 734, 936, 1138, 1340, 1542];
   const rt = [604, 806, 1008, 1210, 1412], gt = [590, 792, 994, 1196, 1410];
   return (
@@ -209,8 +209,8 @@ function Genres() {
 
 /* ---------------- Summary ---------------- */
 function Summary() {
-  const A = ["Bethel Music", "510", "Hindia", "Perunggu", "Denny Caknan"];
-  const S = ["kota ini tak sama...", "Esa", "33x", "everything u are", "Worthy"];
+  const A = ["Taylor Swift", "Drake", "The Weeknd", "Bad Bunny", "Billie Eilish"];
+  const S = ["Cruel Summer", "Anti-Hero", "Blinding Lights", "Flowers", "As It Was"];
   const tops = [1100, 1156, 1212, 1268, 1324];
   return (
     <F id="summary">
@@ -226,7 +226,7 @@ function Summary() {
       <Txt k="l1" html="Minutes Listened" x={80} y={1460} fs={30} lh={36} />
       <Txt k="l2" html="Top Genre" x={564} y={1460} fs={30} lh={36} />
       <Txt k="v1" html="46,006" x={80} y={1510} w={460} fs={62} lh={78} f="head" />
-      <Txt k="v2" html="Indonesian<br>Indie" x={564} y={1510} w={460} fs={60} lh={78} f="head" />
+      <Txt k="v2" html="Pop" x={564} y={1510} w={460} fs={60} lh={78} f="head" />
     </F>
   );
 }
@@ -281,12 +281,12 @@ function Second() {
       <img src="/assets/art/trading-card.png" alt="" style={{ position: "absolute", left: 62, top: 312, width: 954, height: 1286 }} />
       <Slot k="portrait" x={170} y={384} w={604} shape="circle" g={1} z={2} />
       <div style={{ position: "absolute", left: 407.5, top: 1503, width: 52, height: 24, borderRadius: 10, background: "#ecf8f7", transform: "rotate(2.3deg)", zIndex: 3 }} />
-      {T("name", "510", 355.8, 1169.5, 474, 148, 118, "head", 2.3, "#ecf8f7", { whiteSpace: "nowrap" })}
+      {T("name", "Drake", 355.8, 1169.5, 474, 148, 118, "head", 2.3, "#ecf8f7", { whiteSpace: "nowrap" })}
       {T("l1", "TOP FAN %", 251.1, 1382.4, 272, 38, 24, "wide", 2.3, "#ecf8f7")}
       {T("fan", "2%", 240.3, 1446.2, 260, 78, 56, "head", 2.3, "#ecf8f7")}
       {T("l2", "GLOBAL FAN #", 586.1, 1396.1, 354, 38, 24, "wide", 2.3, "#ecf8f7")}
       {T("global", "30,520", 559.3, 1457.1, 306, 78, 56, "head", 2.3, "#ecf8f7")}
-      <Txt k="tied" html="TIED" x={413.4} y={1503.8} w={88} fs={15} lh={26} fw={700} c="#171717" style={{ transform: "rotate(2.3deg)", zIndex: 4 }} />
+      <Txt k="tied" html="TIED" x={413.4} y={1503.8} w={88} fs={15} lh={26} f="mid" c="#171717" style={{ transform: "rotate(2.3deg)", zIndex: 4 }} />
       {T("tab", "2026WRAPPED", 915.7, 655.4, 414, 72, 52.38, "head", 92.3, "#171717")}
       {T("rank", "2ND TOP ARTIST", 934, 1115.2, 300, 32, 21, "head", 92.3, "#171717")}
       {T("num", "586", 918.2, 1494.2, 90, 36, 26, "head", 92.3, "#171717")}

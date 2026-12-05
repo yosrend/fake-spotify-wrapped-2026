@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import JSZip from "jszip";
 import { useStore } from "@/lib/store";
 import { FRAMES, GRADIENTS } from "@/lib/data";
@@ -15,6 +15,40 @@ export default function Editor() {
   const file = useRef<HTMLInputElement>(null);
   const [scale, setScale] = useState(0.3);
   const [msg, setMsg] = useState("");
+  const [dir, setDir] = useState<"next" | "prev">("next");
+  const [busy, setBusy] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
+  const prevFrame = useRef(frame);
+
+  const go = useCallback((i: number) => {
+    const n = Math.max(0, Math.min(FRAMES.length - 1, i));
+    setDir(n >= prevFrame.current ? "next" : "prev");
+    setFrame(n);
+  }, [setFrame]);
+
+  useEffect(() => {
+    prevFrame.current = frame;
+    strip.current?.querySelector<HTMLElement>(".th.on")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [frame]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.isContentEditable || /INPUT|TEXTAREA/.test(t.tagName)) return;
+      if (e.key === "ArrowRight") go(frame + 1);
+      if (e.key === "ArrowLeft") go(frame - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [frame, go]);
+
+  useEffect(() => {
+    if (!msg || busy) return;
+    const t = setTimeout(() => setMsg(""), 2600);
+    return () => clearTimeout(t);
+  }, [msg, busy]);
+
+  const scrollStrip = (d: number) => strip.current?.scrollBy({ left: d * 340, behavior: "smooth" });
 
   useEffect(() => {
     const el = box.current!;
@@ -33,15 +67,15 @@ export default function Editor() {
   const hasPhoto = sel ? !!urls[sel] : false;
 
   async function exportOne() {
-    setExporting(true); setMsg("Exporting…");
-    try { await settle(); download(await frameToPng(), `${String(frame + 1).padStart(2, "0")}-${meta.id}.png`); setMsg("Saved."); }
+    setExporting(true); setBusy(true); setMsg("Exporting…");
+    try { await settle(); download(await frameToPng(), `${String(frame + 1).padStart(2, "0")}-${meta.id}.png`); setMsg("Saved ✓"); }
     catch (e) { setMsg("Export failed: " + (e as Error).message); }
-    setExporting(false);
+    setExporting(false); setBusy(false);
   }
   async function exportAll() {
     const zip = new JSZip();
     const keep = frame;
-    setExporting(true);
+    setExporting(true); setBusy(true);
     try {
       for (let i = 0; i < FRAMES.length; i++) {
         setMsg(`Exporting ${i + 1}/${FRAMES.length}…`);
@@ -54,71 +88,90 @@ export default function Editor() {
       setMsg("ZIP saved.");
     } catch (e) { setMsg("Export failed: " + (e as Error).message); }
     setFrame(keep);
-    setExporting(false);
+    setExporting(false); setBusy(false);
   }
 
   return (
     <div className="app">
       <header className="top">
-        <b>Wrapped Editor</b>
+        <div className="logo">W</div>
+        <span className="title">Wrapped Editor</span>
+        <span className="badge">2026</span>
         <span className="note">Fan-made editable template — not affiliated with or endorsed by Spotify.</span>
         <span className="sp" />
-        <span className="msg">{msg}</span>
-        <button onClick={exportOne} disabled={exporting}>Download PNG</button>
-        <button className="pri" onClick={exportAll} disabled={exporting}>Download all (ZIP)</button>
+        <button className="btn" onClick={exportOne} disabled={exporting}>{busy ? <span className="spin" /> : null}Download PNG</button>
+        <button className="btn accent" onClick={exportAll} disabled={exporting}>Download all (ZIP)</button>
       </header>
-      <aside className="side">
-        {FRAMES.map((f, i) => (
-          <button key={f.id} className={`th ${i === frame ? "on" : ""}`} onClick={() => setFrame(i)} title={f.label}>
-            <span className="thimg" style={{ backgroundImage: `url(/assets/thumbs/${f.bg}.webp)`, backgroundColor: f.color + "55" }} />
-            <span className="thl">{i + 1}. {f.label}</span>
-          </button>
-        ))}
-      </aside>
+
       <main className="stage" ref={box} onClick={() => select(null)}>
-        <div style={{ width: 1080 * scale, height: 1920 * scale }}>
-          <div style={{ width: 1080, height: 1920, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-            {S.ready && <View key={meta.id} />}
+        <button className="btn icon stage-nav l" onClick={(e) => { e.stopPropagation(); go(frame - 1); }} disabled={frame === 0} aria-label="Previous frame">‹</button>
+        <button className="btn icon stage-nav r" onClick={(e) => { e.stopPropagation(); go(frame + 1); }} disabled={frame === FRAMES.length - 1} aria-label="Next frame">›</button>
+        <div className="stage-box" style={{ width: 1080 * scale, height: 1920 * scale }}>
+          <div key={meta.id} className={`frame-wrap ${dir}`} style={{ width: 1080, height: 1920, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+            {S.ready && <View />}
           </div>
         </div>
+        <span className="badge counter">{frame + 1} / {FRAMES.length}</span>
       </main>
-      <aside className="insp">
-        <h3>{meta.label}</h3>
-        <p className="hint">Click any text on the frame to edit it. <kbd>Ctrl/⌘</kbd>+<kbd>B</kbd> toggles bold. <kbd>Enter</kbd> adds a line break.</p>
-        <button onMouseDown={(e) => { e.preventDefault(); document.execCommand("bold"); }}>Bold selection</button>
 
-        <h4>Photo</h4>
-        {sel && st ? (
-          <div className="grp">
-            <input ref={file} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) await S.upload(sel, f); e.target.value = ""; }} />
-            <div className="row">
-              <button className="pri" onClick={() => file.current?.click()}>{hasPhoto ? "Replace image" : "Upload image"}</button>
-              {hasPhoto && <button onClick={() => S.removeImg(sel)}>Remove</button>}
-            </div>
-            {hasPhoto ? (
-              <>
-                <label>Zoom <input type="range" min={1} max={4} step={0.01} value={st.zoom ?? 1} onChange={(e) => S.patchImg(sel, { zoom: +e.target.value })} /></label>
-                <label>Horizontal <input type="range" min={-50} max={50} step={0.5} value={st.x ?? 0} onChange={(e) => S.patchImg(sel, { x: +e.target.value })} /></label>
-                <label>Vertical <input type="range" min={-50} max={50} step={0.5} value={st.y ?? 0} onChange={(e) => S.patchImg(sel, { y: +e.target.value })} /></label>
-              </>
-            ) : (
-              <>
-                <div className="lab">Placeholder gradient</div>
-                <div className="sw">
-                  {GRADIENTS.map((g, i) => <button key={i} className={st.g === i ? "on" : ""} style={{ background: g }} onClick={() => S.patchImg(sel, { g: i })} />)}
-                </div>
-              </>
-            )}
-          </div>
-        ) : <p className="hint">Click a photo or cover on the frame to replace it or change its gradient.</p>}
-
-        <h4>Reset</h4>
-        <div className="row">
-          <button onClick={() => confirm("Reset this frame to the original content?") && S.resetFrame(meta.id)}>Reset frame</button>
-          <button onClick={() => confirm("Reset ALL frames and remove uploaded images?") && S.resetAll()}>Reset all</button>
+      <section className="strip">
+        <button className="btn icon sm strip-btn l" onClick={() => scrollStrip(-1)} aria-label="Scroll left">‹</button>
+        <div className="strip-scroll" ref={strip} onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.current!.scrollLeft += e.deltaY; }}>
+          {FRAMES.map((f, i) => (
+            <button key={f.id} className={`th ${i === frame ? "on" : ""}`} style={{ ["--i" as string]: i }} onClick={() => go(i)} title={f.label}>
+              <span className="thimg" style={{ backgroundImage: `url(/assets/thumbs/${f.bg}.webp)`, backgroundColor: f.color + "44" }}>
+                <span className="thn">{i + 1}</span>
+              </span>
+              <span className="thl">{f.label}</span>
+            </button>
+          ))}
         </div>
-        <p className="hint small">Your edits are saved in this browser only (no account, nothing is uploaded).</p>
+        <button className="btn icon sm strip-btn r" onClick={() => scrollStrip(1)} aria-label="Scroll right">›</button>
+      </section>
+
+      <aside className="insp">
+        <div>
+          <h3>{meta.label}</h3>
+          <p className="hint" style={{ marginTop: 6 }}>Click any text to edit. <kbd>Ctrl/⌘ B</kbd> bold · <kbd>Enter</kbd> new line · <kbd>←</kbd><kbd>→</kbd> switch frames.</p>
+        </div>
+        <div className="card sect">
+          <span className="label">Text</span>
+          <button className="btn sm" onMouseDown={(e) => { e.preventDefault(); document.execCommand("bold"); }}>Toggle bold on selection</button>
+        </div>
+        <div className="card sect">
+          <span className="label">Photo</span>
+          {sel && st ? (
+            <>
+              <input ref={file} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) await S.upload(sel, f); e.target.value = ""; }} />
+              <div className="row">
+                <button className="btn accent sm" onClick={() => file.current?.click()}>{hasPhoto ? "Replace image" : "Upload image"}</button>
+                {hasPhoto && <button className="btn sm" onClick={() => S.removeImg(sel)}>Remove</button>}
+              </div>
+              {hasPhoto ? (
+                <>
+                  <label className="fld"><span>Zoom <b>{(st.zoom ?? 1).toFixed(2)}×</b></span><input type="range" min={1} max={4} step={0.01} value={st.zoom ?? 1} onChange={(e) => S.patchImg(sel, { zoom: +e.target.value })} /></label>
+                  <label className="fld"><span>Horizontal <b>{st.x ?? 0}</b></span><input type="range" min={-50} max={50} step={0.5} value={st.x ?? 0} onChange={(e) => S.patchImg(sel, { x: +e.target.value })} /></label>
+                  <label className="fld"><span>Vertical <b>{st.y ?? 0}</b></span><input type="range" min={-50} max={50} step={0.5} value={st.y ?? 0} onChange={(e) => S.patchImg(sel, { y: +e.target.value })} /></label>
+                </>
+              ) : (
+                <>
+                  <span className="hint small">Placeholder gradient</span>
+                  <div className="sw">{GRADIENTS.map((g, i) => <button key={i} className={st.g === i ? "on" : ""} style={{ background: g }} onClick={() => S.patchImg(sel, { g: i })} aria-label={`Gradient ${i + 1}`} />)}</div>
+                </>
+              )}
+            </>
+          ) : <p className="hint">Click a photo or cover on the frame to replace it or change its gradient.</p>}
+        </div>
+        <div className="card sect">
+          <span className="label">Reset</span>
+          <div className="row">
+            <button className="btn sm" onClick={() => confirm("Reset this frame to the original content?") && S.resetFrame(meta.id)}>Reset frame</button>
+            <button className="btn sm" onClick={() => confirm("Reset ALL frames and remove uploaded images?") && S.resetAll()}>Reset all</button>
+          </div>
+          <p className="hint small">Edits are saved in this browser only. Nothing is uploaded.</p>
+        </div>
       </aside>
+      {msg && <div className="toast" key={msg}>{msg}</div>}
     </div>
   );
 }

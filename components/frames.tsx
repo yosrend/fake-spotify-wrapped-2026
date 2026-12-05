@@ -54,8 +54,8 @@ function Albums() {
     <F id="albums">
       <Slot k="c1" x={114} y={279.3} w={388} rot={-0.1} g={0} z={2} />
       <Slot k="c2" x={220} y={632} w={308} rot={-2.75} g={1} z={3} />
-      <Slot k="c3" x={449.2} y={368} w={394} rot={5.5} g={2} z={1} />
-      <Slot k="c4" x={495} y={747} w={242} rot={-1.8} g={3} z={4} />
+      <Slot k="c3" x={449.2} y={350} w={394} rot={5.5} g={2} z={1} />
+      <Slot k="c4" x={495} y={736.4} w={242} rot={-1.8} g={3} z={4} />
       <Slot k="c5" x={723.7} y={638} w={243} rot={2.2} g={4} z={4} />
       <Txt k="title" html="My Top Albums" y={154} fs={51.5} lh={62} f="head" ta="center" style={{ zIndex: 5 }} />
       {rows.map(([n, a, b], i) => (

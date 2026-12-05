@@ -12,11 +12,6 @@ export const LiveCtx = createContext(true);
 type Css = React.CSSProperties;
 
 /* ---------- editable text ---------- */
-// Spotify Mix Black/Medium only exist as italic cuts. The design is upright, so each *line* is
-// counter-skewed (.ln) while displayed; while editing, the raw (italic) text is shown instead.
-const SKEWED = /\bf-(head|wide|cond|mid)\b/;
-const lines = (html: string) => html.split("<br>").map((l) => `<span class="ln">${l || "\u200b"}</span>`).join("");
-
 export function Ed({ k, html, style, className = "" }: { k: string; html: string; style?: Css; className?: string }) {
   const { fid } = useFrame();
   const live = useContext(LiveCtx);
@@ -24,15 +19,11 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
   const { texts, setText } = useStore();
   const value = texts[id] ?? html;
   const ref = useRef<HTMLDivElement>(null);
-  const editing = useRef(false);
-  const skew = SKEWED.test(className);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || editing.current) return;
-    const next = skew ? lines(value) : value;
-    if (el.innerHTML !== next) el.innerHTML = next;
-  }, [value, skew]);
+    if (el && el.innerHTML !== value && document.activeElement !== el) el.innerHTML = value;
+  }, [value]);
 
   return (
     <div
@@ -44,19 +35,6 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
       spellCheck={false}
       data-key={id}
       onClick={(e) => e.stopPropagation()}
-      onFocus={(e) => {
-        const el = e.currentTarget;
-        editing.current = true;
-        if (skew) {
-          el.innerHTML = value;
-          const r = document.createRange();
-          r.selectNodeContents(el);
-          r.collapse(false);
-          const sel = window.getSelection();
-          sel?.removeAllRanges();
-          sel?.addRange(r);
-        }
-      }}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -69,12 +47,10 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
         document.execCommand("insertText", false, t);
       }}
       onBlur={(e) => {
-        const el = e.currentTarget;
-        const h = sanitize(el.innerHTML);
-        editing.current = false;
+        const h = sanitize(e.currentTarget.innerHTML);
         if (h === html) setText(id, null);
         else setText(id, h);
-        el.innerHTML = skew ? lines(h) : h;
+        if (e.currentTarget.innerHTML !== h) e.currentTarget.innerHTML = h;
       }}
     />
   );

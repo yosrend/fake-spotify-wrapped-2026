@@ -80,8 +80,8 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* ---------- frame content ---------- */
 .f-head { font-family: "Spotify Mix", sans-serif; font-weight: 900; font-style: normal; }
-.f-wide { -webkit-text-stroke: 1.3px currentColor; paint-order: stroke fill; font-family: "Spotify Mix Wide", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
-.f-cond, .f-cond-v { -webkit-text-stroke: 1px currentColor; paint-order: stroke fill; font-family: "Spotify Mix Narrow", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
+.f-wide { font-family: "Spotify Mix Wide", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
+.f-cond, .f-cond-v { font-family: "Spotify Mix Narrow", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
 .f-mid { font-family: "Inter", sans-serif; font-weight: 600; font-style: normal; }
 .f-body { font-family: "Inter", sans-serif; font-weight: 400; font-style: normal; }
 .f-body b { font-weight: 600; }

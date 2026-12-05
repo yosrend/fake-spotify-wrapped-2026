@@ -6,6 +6,7 @@ import { FRAMES, GRADIENTS } from "@/lib/data";
 import { FRAME_VIEWS } from "./frames";
 import Preview from "./Preview";
 import { download, frameToPng, settle } from "@/lib/export";
+import { htmlToMd, mdToHtml } from "@/lib/sanitize";
 
 export default function Editor() {
   const S = useStore();
@@ -18,6 +19,17 @@ export default function Editor() {
   const [msg, setMsg] = useState("");
     const [busy, setBusy] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
+  const [fields, setFields] = useState<{ id: string; def: string }[]>([]);
+  useEffect(() => {
+    if (!S.ready) return;
+    const t = setTimeout(() => {
+      const els = document.querySelectorAll<HTMLElement>("#frame .ed[data-key]");
+      setFields([...els].map((e) => ({ id: e.dataset.key!, def: e.dataset.default ?? "" })));
+    }, 60);
+    return () => clearTimeout(t);
+  }, [frame, S.ready]);
+  const hl = (id: string, on: boolean) => document.querySelector(`#frame .ed[data-key="${id}"]`)?.classList.toggle("hl", on);
+  const fieldName = (id: string) => { const k = id.split(".").slice(1).join("."); return ({ title: "Title", story: "Story", footer: "Footer link" } as Record<string, string>)[k] ?? k; };
   const prevFrame = useRef(frame);
 
   const go = useCallback((i: number) => {
@@ -157,6 +169,28 @@ export default function Editor() {
         <div>
           <h3>{meta.label}</h3>
           <p className="hint" style={{ marginTop: 6 }}>Click any text to edit. <kbd>Ctrl/⌘ B</kbd> bold · <kbd>Enter</kbd> new line · <kbd>←</kbd><kbd>→</kbd> switch frames.</p>
+        </div>
+        <div className="card sect">
+          <span className="label">Text fields</span>
+          <div className="fields">
+            {fields.map((f) => {
+              const val = S.texts[f.id] ?? f.def;
+              return (
+                <label className="fld" key={f.id}>
+                  <span>{fieldName(f.id)}{S.texts[f.id] !== undefined && <button className="mini" onClick={(e) => { e.preventDefault(); S.setText(f.id, null); }}>reset</button>}</span>
+                  <textarea
+                    rows={Math.min(4, Math.max(1, htmlToMd(val).split("\n").length))}
+                    value={htmlToMd(val)}
+                    placeholder={htmlToMd(f.def)}
+                    onFocus={() => hl(f.id, true)}
+                    onBlur={() => hl(f.id, false)}
+                    onChange={(e) => { const h = mdToHtml(e.target.value); S.setText(f.id, h === f.def ? null : h); }}
+                  />
+                </label>
+              );
+            })}
+          </div>
+          <p className="hint small">Use **double asterisks** for bold. Enter adds a line break.</p>
         </div>
         <div className="card sect">
           <span className="label">Text</span>

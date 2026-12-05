@@ -100,3 +100,11 @@ body[data-exporting] .flow-item { transition: none !important; }
   .insp { border-left: 0; border-top: 1px solid var(--border); } .top .note { display: none; } .stage-nav { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.fields { display: flex; flex-direction: column; gap: 10px; max-height: 340px; overflow: auto; padding-right: 4px; }
+.fld textarea { resize: none; width: 100%; background: var(--muted); color: var(--foreground); border: 1px solid var(--input); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; line-height: 1.4; transition: border-color .15s, box-shadow .15s; }
+.fld textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30,215,96,.18); }
+.fld textarea::placeholder { color: #5a5a63; }
+.mini { float: right; border: 0; background: none; color: var(--accent); font: inherit; font-size: 11px; cursor: pointer; padding: 0; }
+.ed.hl { outline: 4px solid #1ed760 !important; outline-offset: 4px; border-radius: 4px; }
+body[data-exporting] .ed.hl { outline: none !important; }

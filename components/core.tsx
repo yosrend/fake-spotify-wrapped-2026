@@ -34,6 +34,7 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
       suppressContentEditableWarning
       spellCheck={false}
       data-key={id}
+      data-default={html}
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => {
         if (e.key === "Enter") {

@@ -25,3 +25,14 @@ export function sanitize(html: string): string {
   walk(doc.body, false);
   return out.join("").replace(/<\/b><b>/g, "").replace(/^(<br>)+/, "");
 }
+
+const unesc = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** stored html -> plain text with **bold** and \n */
+export function htmlToMd(html: string): string {
+  return unesc(html.replace(/<br>/g, "\n").replace(/<b>/g, "**").replace(/<\/b>/g, "**"));
+}
+/** plain text with **bold** and \n -> stored html */
+export function mdToHtml(md: string): string {
+  const esc = md.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return esc.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\r?\n/g, "<br>");
+}

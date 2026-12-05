@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { useStore } from "@/lib/store";
 import { FRAMES, GRADIENTS } from "@/lib/data";
 import { FRAME_VIEWS } from "./frames";
+import Preview from "./Preview";
 import { download, frameToPng, settle } from "@/lib/export";
 
 export default function Editor() {
@@ -15,14 +16,12 @@ export default function Editor() {
   const file = useRef<HTMLInputElement>(null);
   const [scale, setScale] = useState(0.3);
   const [msg, setMsg] = useState("");
-  const [dir, setDir] = useState<"next" | "prev">("next");
-  const [busy, setBusy] = useState(false);
+    const [busy, setBusy] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   const prevFrame = useRef(frame);
 
   const go = useCallback((i: number) => {
     const n = Math.max(0, Math.min(FRAMES.length - 1, i));
-    setDir(n >= prevFrame.current ? "next" : "prev");
     setFrame(n);
   }, [setFrame]);
 
@@ -52,7 +51,7 @@ export default function Editor() {
 
   useEffect(() => {
     const el = box.current!;
-    const fit = () => setScale(Math.max(0.1, Math.min((el.clientWidth - 32) / 1080, (el.clientHeight - 32) / 1920)));
+    const fit = () => setScale(Math.max(0.1, Math.min((el.clientWidth - 32) / 1080, (el.clientHeight - 130) / 1920)));
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -104,25 +103,50 @@ export default function Editor() {
       </header>
 
       <main className="stage" ref={box} onClick={() => select(null)}>
-        <button className="btn icon stage-nav l" onClick={(e) => { e.stopPropagation(); go(frame - 1); }} disabled={frame === 0} aria-label="Previous frame">‹</button>
-        <button className="btn icon stage-nav r" onClick={(e) => { e.stopPropagation(); go(frame + 1); }} disabled={frame === FRAMES.length - 1} aria-label="Next frame">›</button>
-        <div className="stage-box" style={{ width: 1080 * scale, height: 1920 * scale }}>
-          <div key={meta.id} className={`frame-wrap ${dir}`} style={{ width: 1080, height: 1920, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-            {S.ready && <View />}
-          </div>
+        <h2 className="stage-title" key={meta.id}><span>Wrapped</span> {meta.label}</h2>
+        <div className="flow" onClick={(e) => e.stopPropagation()}>
+          {[-2, -1, 0, 1, 2].map((o) => {
+            const i = frame + o;
+            if (i < 0 || i >= FRAMES.length) return null;
+            const f = FRAMES[i];
+            const V = FRAME_VIEWS[f.id];
+            const w = 1080 * scale, h = 1920 * scale;
+            const far = Math.abs(o) > 1;
+            return (
+              <div
+                key={f.id}
+                className={`flow-item ${o === 0 ? "cur" : ""}`}
+                style={{
+                  width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2,
+                  transform: `translateX(${o * w * (o === 0 ? 0 : 1.02)}px) scale(${o === 0 ? 1 : 0.7})`,
+                  opacity: far ? 0 : o === 0 ? 1 : 0.5, zIndex: 10 - Math.abs(o), pointerEvents: far ? "none" : "auto",
+                }}
+              >
+                {o === 0 ? (
+                  <div style={{ width: 1080, height: 1920, transform: `scale(${scale})`, transformOrigin: "0 0" }}>{S.ready && <V />}</div>
+                ) : (
+                  <>
+                    <Preview fid={f.id} scale={scale} />
+                    <button className="flow-hit" onClick={() => go(i)} aria-label={`Go to ${f.label}`} />
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
-        <span className="badge counter">{frame + 1} / {FRAMES.length}</span>
+        <div className="flow-ctl">
+          <button className="btn icon sm" onClick={() => go(frame - 1)} disabled={frame === 0} aria-label="Previous">‹</button>
+          <span className="badge">{frame + 1} / {FRAMES.length}</span>
+          <button className="btn icon sm" onClick={() => go(frame + 1)} disabled={frame === FRAMES.length - 1} aria-label="Next">›</button>
+        </div>
       </main>
 
       <section className="strip">
         <button className="btn icon sm strip-btn l" onClick={() => scrollStrip(-1)} aria-label="Scroll left">‹</button>
         <div className="strip-scroll" ref={strip} onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.current!.scrollLeft += e.deltaY; }}>
           {FRAMES.map((f, i) => (
-            <button key={f.id} className={`th ${i === frame ? "on" : ""}`} style={{ ["--i" as string]: i }} onClick={() => go(i)} title={f.label}>
-              <span className="thimg" style={{ backgroundImage: `url(/assets/thumbs/${f.bg}.webp)`, backgroundColor: f.color + "44" }}>
-                <span className="thn">{i + 1}</span>
-              </span>
-              <span className="thl">{f.label}</span>
+            <button key={f.id} className={`th ${i === frame ? "on" : ""}`} onClick={() => go(i)} title={f.label}>
+              <span className="thimg"><Preview fid={f.id} scale={0.0745} /></span>
             </button>
           ))}
         </div>

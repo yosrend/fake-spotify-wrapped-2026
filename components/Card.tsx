@@ -21,7 +21,7 @@ export function Card({ id, x, y, sx, sy = sx, rot = 0, dark, name, fan, global, 
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "129px 12px 12px 12px", overflow: "hidden", background: dark ? "#151515" : "linear-gradient(165deg,#c9b9ff 0%,#9a7dff 55%,#7a55f0 100%)" }}>
           {/* tab */}
           <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 60, background: dark ? "linear-gradient(180deg,#e8ff5a,#7ac4ff 50%,#8fa84a)" : "linear-gradient(180deg,#f3ff7a,#a9d8ff 55%,#c9b9ff)" }} />
-          <div className="f-cond" style={{ position: "absolute", right: 0, top: 18, width: 60, textAlign: "center", color: "#151515", fontSize: 20, fontWeight: 900, writingMode: "vertical-rl", letterSpacing: 2, height: 250 }}>
+          <div className="f-cond-v" style={{ position: "absolute", right: 0, top: 18, width: 60, textAlign: "center", color: "#151515", fontSize: 20, fontWeight: 900, writingMode: "vertical-rl", letterSpacing: 2, height: 250 }}>
             <Ed k={`${id}.tab`} html="2026WRAPPED" style={{ display: "inline-block" }} />
           </div>
           {/* photo */}

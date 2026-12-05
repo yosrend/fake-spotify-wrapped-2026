@@ -35,30 +35,26 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .top .title { font-weight: 600; font-size: 14px; } .top .sp { flex: 1; }
 .top .note { font-size: 12px; color: var(--muted-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 
-.stage { grid-area: stage; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0; background: radial-gradient(1200px 600px at 50% 40%, #16161a, var(--background)); }
-.stage-box { filter: drop-shadow(0 30px 60px rgba(0,0,0,.55)); border-radius: 14px; overflow: hidden; }
-.stage-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; opacity: 0; transition: opacity .2s, transform .2s var(--ease); background: rgba(24,24,27,.8); backdrop-filter: blur(6px); }
-.stage:hover .stage-nav { opacity: 1; } .stage-nav.l { left: 16px; } .stage-nav.r { right: 16px; }
-.stage-nav.l:hover { transform: translateY(-50%) translateX(-3px); } .stage-nav.r:hover { transform: translateY(-50%) translateX(3px); }
-.counter { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); }
-.frame-wrap.next { animation: slideNext .45s var(--ease); } .frame-wrap.prev { animation: slidePrev .45s var(--ease); }
-@keyframes slideNext { from { opacity: 0; transform: translateX(40px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes slidePrev { from { opacity: 0; transform: translateX(-40px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.stage { grid-area: stage; position: relative; overflow: hidden; min-height: 0; background: radial-gradient(1200px 600px at 50% 40%, #16161a, var(--background)); }
+.stage-title { position: absolute; top: 18px; left: 0; right: 0; margin: 0; text-align: center; font: 600 24px/1.2 inherit; font-family: inherit; letter-spacing: -.01em; animation: rise .5s var(--ease); z-index: 20; pointer-events: none; }
+.stage-title span { color: var(--muted-fg); font-weight: 400; margin-right: 6px; }
+.flow { position: absolute; left: 0; right: 0; top: 64px; bottom: 56px; }
+.flow-item { position: absolute; left: 50%; top: 50%; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6); will-change: transform, opacity; transition: transform .6s var(--ease), opacity .45s ease; contain: layout paint; }
+.flow-item:not(.cur) { cursor: pointer; } .flow-item:not(.cur):hover { opacity: .75 !important; }
+.flow-hit { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; padding: 0; }
+.flow-ctl { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; z-index: 20; }
 
 .strip { grid-area: strip; position: relative; border-top: 1px solid var(--border); padding: 12px 0; background: var(--background); min-width: 0; }
-.strip-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 56px; scrollbar-width: none; scroll-behavior: smooth; }
+.strip-scroll { display: flex; gap: 10px; align-items: flex-end; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 56px; scrollbar-width: none; scroll-behavior: smooth; }
 .strip-scroll::-webkit-scrollbar { display: none; }
 .strip::before, .strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none; }
 .strip::before { left: 0; background: linear-gradient(90deg, var(--background), transparent); } .strip::after { right: 0; background: linear-gradient(270deg, var(--background), transparent); }
 .strip-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; background: var(--background); } .strip-btn.l { left: 10px; } .strip-btn.r { right: 10px; }
-.th { flex: none; scroll-snap-align: center; width: 76px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: left; transition: transform .25s var(--ease); animation: rise .5s var(--ease) both; animation-delay: calc(var(--i) * 25ms); }
+.th { flex: none; scroll-snap-align: center; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .3s var(--ease); }
 .th:hover { transform: translateY(-4px); } .th:active { transform: scale(.95); }
-.thimg { display: block; width: 76px; height: 135px; border-radius: 10px; background-size: cover; background-position: center; border: 1px solid var(--border); position: relative; overflow: hidden; transition: box-shadow .25s, border-color .25s; }
-.th.on .thimg { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 10px 30px rgba(30,215,96,.25); }
-.thn { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: rgba(0,0,0,.6); }
-.thl { display: block; margin-top: 6px; font-size: 10.5px; line-height: 1.25; color: var(--muted-fg); height: 26px; overflow: hidden; } .th.on .thl { color: var(--foreground); }
+.thimg { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); opacity: .7; transition: opacity .25s, box-shadow .3s var(--ease), border-color .25s; line-height: 0; }
+.th:hover .thimg { opacity: 1; }
+.th.on .thimg { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 10px 30px rgba(30,215,96,.25); }
 
 .insp { grid-area: insp; overflow: auto; padding: 16px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
 .insp > * { animation: rise .5s var(--ease) both; } .insp > *:nth-child(2) { animation-delay: .05s; } .insp > *:nth-child(3) { animation-delay: .1s; } .insp > *:nth-child(4) { animation-delay: .15s; }
@@ -75,10 +71,17 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: rot .7s linear infinite; } @keyframes rot { to { transform: rotate(360deg); } }
 
 /* ---------- frame content ---------- */
-.f-head, .f-wide, .f-cond { font-family: "Spotify Mix", sans-serif; font-weight: 900; font-style: italic; }
+/* Spotify Mix Black/Medium are italic cuts; the Figma design is upright, so counter-skew by the italic angle (16deg). */
+.f-head, .f-wide, .f-cond, .f-cond-v, .f-mid { font-family: "Spotify Mix", sans-serif; }
+.f-head, .f-wide, .f-cond { font-weight: 900; font-style: italic; }
+.ln { display: block; transform: skewX(16deg); transform-origin: 50% 100%; }
+.f-wide { letter-spacing: .02em; font-stretch: 100%; }
+.f-cond-v { font-weight: 900; font-style: italic; }
+.f-mid { font-weight: 500; font-style: italic; }
 .f-body { font-family: "Spotify Mix", sans-serif; font-weight: 300; font-style: normal; }
-.f-mid { font-family: "Spotify Mix", sans-serif; font-weight: 500; font-style: italic; }
-.f-body b { font-weight: 500; font-style: italic; } .f-head b, .f-wide b, .f-cond b, .f-mid b { font-weight: inherit; }
+/* upright "bold" inside body copy: Light + stroke (no upright bold cut available) */
+.f-body b { font-weight: 300; font-style: normal; -webkit-text-stroke: .045em currentColor; paint-order: stroke fill; }
+.f-head b, .f-wide b, .f-cond b, .f-mid b { font-weight: inherit; font-style: inherit; }
 .ed { outline: none; white-space: pre-wrap; word-break: normal; cursor: text; min-width: 1em; transition: outline-color .15s; }
 .ed:empty::before { content: "\200b"; }
 .ed:hover { outline: 4px dashed rgba(255,255,255,.55); outline-offset: 4px; border-radius: 4px; }
@@ -89,7 +92,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .slot-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 80px system-ui; color: rgba(255,255,255,.55); pointer-events: none; }
 body[data-exporting] .ui-only { display: none !important; }
 body[data-exporting] .ed, body[data-exporting] .slot { outline: none !important; filter: none !important; }
-body[data-exporting] .frame-wrap { animation: none !important; }
+body[data-exporting] .flow-item { transition: none !important; }
 
 @media (max-width: 900px) {
   .app { height: auto; min-height: 100dvh; grid-template-columns: 1fr; grid-template-rows: 56px 70vh auto auto; grid-template-areas: "top" "stage" "strip" "insp"; }

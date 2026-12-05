@@ -6,32 +6,57 @@ import { sanitize } from "@/lib/sanitize";
 
 export const FrameCtx = createContext<{ fid: string; color: string }>({ fid: "", color: "#fff" });
 export const useFrame = () => useContext(FrameCtx);
+/** false for non-interactive previews (neighbours, filmstrip) */
+export const LiveCtx = createContext(true);
 
 type Css = React.CSSProperties;
 
 /* ---------- editable text ---------- */
+// Spotify Mix Black/Medium only exist as italic cuts. The design is upright, so each *line* is
+// counter-skewed (.ln) while displayed; while editing, the raw (italic) text is shown instead.
+const SKEWED = /\bf-(head|wide|cond|mid)\b/;
+const lines = (html: string) => html.split("<br>").map((l) => `<span class="ln">${l || "\u200b"}</span>`).join("");
+
 export function Ed({ k, html, style, className = "" }: { k: string; html: string; style?: Css; className?: string }) {
   const { fid } = useFrame();
+  const live = useContext(LiveCtx);
   const id = `${fid}.${k}`;
   const { texts, setText } = useStore();
   const value = texts[id] ?? html;
   const ref = useRef<HTMLDivElement>(null);
+  const editing = useRef(false);
+  const skew = SKEWED.test(className);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (el && el.innerHTML !== value && document.activeElement !== el) el.innerHTML = value;
-  }, [value]);
+    if (!el || editing.current) return;
+    const next = skew ? lines(value) : value;
+    if (el.innerHTML !== next) el.innerHTML = next;
+  }, [value, skew]);
 
   return (
     <div
       ref={ref}
       className={`ed ${className}`}
       style={style}
-      contentEditable
+      contentEditable={live}
       suppressContentEditableWarning
       spellCheck={false}
       data-key={id}
       onClick={(e) => e.stopPropagation()}
+      onFocus={(e) => {
+        const el = e.currentTarget;
+        editing.current = true;
+        if (skew) {
+          el.innerHTML = value;
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          r.collapse(false);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(r);
+        }
+      }}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -44,10 +69,12 @@ export function Ed({ k, html, style, className = "" }: { k: string; html: string
         document.execCommand("insertText", false, t);
       }}
       onBlur={(e) => {
-        const h = sanitize(e.currentTarget.innerHTML);
+        const el = e.currentTarget;
+        const h = sanitize(el.innerHTML);
+        editing.current = false;
         if (h === html) setText(id, null);
         else setText(id, h);
-        if (e.currentTarget.innerHTML !== h) e.currentTarget.innerHTML = h;
+        el.innerHTML = skew ? lines(h) : h;
       }}
     />
   );
@@ -130,9 +157,10 @@ export function Footer() {
 /* ---------- frame shell ---------- */
 export function Shell({ fid, bg, color, children }: { fid: string; bg: string; color: string; children: React.ReactNode }) {
   const { select } = useStore();
+  const live = useContext(LiveCtx);
   return (
     <FrameCtx.Provider value={{ fid, color }}>
-      <div id="frame" onClick={() => select(null)} style={{ position: "relative", width: 1080, height: 1920, background: "#1b1b1b", overflow: "hidden" }}>
+      <div id={live ? "frame" : undefined} onClick={() => select(null)} style={{ position: "relative", width: 1080, height: 1920, background: "#1b1b1b", overflow: "hidden" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/assets/bg/${bg}.webp`} alt="" draggable={false} onError={(e) => ((e.target as HTMLImageElement).style.display = "none")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />
         {children}

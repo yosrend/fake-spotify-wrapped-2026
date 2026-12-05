@@ -278,7 +278,7 @@ function Second() {
     <F id="second">
       <Txt k="title" html="My #2 Artist" y={140} fs={51.485} lh={68} f="head" ta="center" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/art/trading-card.png" alt="" style={{ position: "absolute", left: 62, top: 312, width: 954, height: 1286 }} />
+      <img src="/assets/art/trading-card-dark.png" alt="" style={{ position: "absolute", left: 62, top: 312, width: 954, height: 1286 }} />
       <Slot k="portrait" x={170} y={384} w={604} shape="circle" g={1} z={2} />
       <div style={{ position: "absolute", left: 407.5, top: 1503, width: 52, height: 24, borderRadius: 10, background: "#ecf8f7", transform: "rotate(2.3deg)", zIndex: 3 }} />
       {T("name", "Drake", 355.8, 1169.5, 474, 148, 118, "head", 2.3, "#ecf8f7", { whiteSpace: "nowrap" })}

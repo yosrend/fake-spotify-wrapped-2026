@@ -1,3 +1,6 @@
+@font-face { font-family: "Inter"; src: url(/fonts/Inter-400.woff2) format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Inter"; src: url(/fonts/Inter-500.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Inter"; src: url(/fonts/Inter-600.woff2) format("woff2"); font-weight: 600; font-display: block; }
 /* Spotify Mix Wide / Narrow Bold are derived from the supplied Medium+Black (interpolated to ~700, then scaled horizontally). */
 @font-face { font-family: "Spotify Mix Wide"; src: url(/fonts/SpotifyMixWide-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 @font-face { font-family: "Spotify Mix Narrow"; src: url(/fonts/SpotifyMixNarrow-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
@@ -77,11 +80,11 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* ---------- frame content ---------- */
 .f-head { font-family: "Spotify Mix", sans-serif; font-weight: 900; font-style: normal; }
-.f-wide { font-family: "Spotify Mix Wide", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
-.f-cond, .f-cond-v { font-family: "Spotify Mix Narrow", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
-.f-mid { font-family: "Spotify Mix", sans-serif; font-weight: 500; font-style: normal; }
-.f-body { font-family: "Spotify Mix", sans-serif; font-weight: 300; font-style: normal; }
-.f-body b { font-weight: 500; }
+.f-wide { -webkit-text-stroke: 1.3px currentColor; paint-order: stroke fill; font-family: "Spotify Mix Wide", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
+.f-cond, .f-cond-v { -webkit-text-stroke: 1px currentColor; paint-order: stroke fill; font-family: "Spotify Mix Narrow", "Spotify Mix", sans-serif; font-weight: 700; font-style: normal; }
+.f-mid { font-family: "Inter", sans-serif; font-weight: 500; font-style: normal; }
+.f-body { font-family: "Inter", sans-serif; font-weight: 400; font-style: normal; }
+.f-body b { font-weight: 600; }
 .f-head b, .f-wide b, .f-cond b, .f-mid b { font-weight: inherit; }
 .ed { outline: none; white-space: pre-wrap; word-break: normal; cursor: text; min-width: 1em; transition: outline-color .15s; }
 .ed:empty::before { content: "\200b"; }
